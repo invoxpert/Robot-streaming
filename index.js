@@ -22,10 +22,14 @@ async function comprarProducto(urlProducto) {
     
     // Lanzamos navegador (headless: "new" para que sea rápido en producción, false para ver)
     const browser = await puppeteer.launch({ 
-        headless: false, // Déjalo en false para ver cómo trabaja
-        defaultViewport: null,
-        args: ['--start-maximized'] 
-    }); 
+        headless: "new", 
+        args: [
+            '--no-sandbox', 
+            '--disable-setuid-sandbox',
+            '--disable-dev-shm-usage', // ⚠️ VITAL para que no se toteé la memoria en Render
+            '--single-process', 
+            '--no-zygote'
+        ], 
     
     const page = await browser.newPage();
 
@@ -262,4 +266,5 @@ app.post('/verificar-stock', async (req, res) => {
     // Aquí programarías Puppeteer para entrar a los 3 links y ver si dice "Out of stock"
     // Por ahora, para no complicar el código hoy, devolvemos simulación:
     res.json({ success: true, mensaje: "Stock sincronizado (Simulado)" });
+
 });
